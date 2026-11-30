@@ -101,8 +101,8 @@ function EquipmentGallery({ current, setCurrent }: { current: number; setCurrent
     el.scrollTo({left: destination(el, index), behavior: reduced ? 'instant' : 'smooth'});
   };
   return <section className="section equipment-section" id="equipment" aria-labelledby="equipment-title">
-    <div className="shell section-heading"><h2 id="equipment-title">Примеры инвентаря</h2></div>
-    <div ref={track} className="card-carousel" role="region" aria-label="Типы медицинского инвентаря" tabIndex={0}
+    <div className="shell section-heading"><h2 id="equipment-title">Примеры оборудования</h2></div>
+    <div ref={track} className="card-carousel" role="region" aria-label="Типы медицинского оборудования" tabIndex={0}
       onKeyDown={e => {
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
         e.preventDefault();
@@ -125,7 +125,7 @@ function EquipmentGallery({ current, setCurrent }: { current: number; setCurrent
 }
 
 const documents = [
-  ['Медицинское оборудование', 'ООО «РМИ» занимается ремонтом медицинского оборудования и инвентаря.', 'Направление работы', 'Оборудование и инвентарь'],
+  ['Медицинское оборудование', 'ООО «РМИ» занимается ремонтом медицинского оборудования.', 'Направление работы', 'Оборудование'],
   ['От прибора к отдельному узлу', 'Модель и комплектация помогают определить, с каким модулем или датчиком связан сбой.', 'Основа обращения', 'Модель · модуль · неисправность'],
 ];
 function Document({index, progress}: {index:number; progress:MotionValue<number>}) {
@@ -144,8 +144,8 @@ function About() {
   const ref=useRef<HTMLElement>(null);
   const {scrollYProgress}=useScroll({target:ref,offset:['start start','end end']});
   return <section ref={ref} className="about section" id="about" aria-labelledby="about-title"><div className="about-sticky shell">
-    <div className="about-copy"><span className="eyebrow">О компании</span><h2 id="about-title">Медицинский инвентарь — профиль РМИ</h2><p className="scroll-hint"><ArrowDown size={16}/> Листайте, чтобы узнать больше</p></div>
-    <div className="folder"><div className="folder-back"/>{documents.map((_,index)=><Document key={index} index={index} progress={scrollYProgress}/>)}<div className="folder-front"><span>РМИ<span className="folder-caption">Медицинский инвентарь</span></span><span>02 документа</span></div></div>
+    <div className="about-copy"><span className="eyebrow">О компании</span><h2 id="about-title">Медицинское оборудование — профиль РМИ</h2><p className="scroll-hint"><ArrowDown size={16}/> Листайте, чтобы узнать больше</p></div>
+    <div className="folder"><div className="folder-back"/>{documents.map((_,index)=><Document key={index} index={index} progress={scrollYProgress}/>)}<div className="folder-front"><span>РМИ<span className="folder-caption">Медицинское оборудование</span></span><span>02 документа</span></div></div>
   </div></section>;
 }
 function Hero() {
@@ -156,7 +156,7 @@ function Hero() {
   const deviceY=useTransform(scrollYProgress,[0,.85],['0px','-48px']);
   return <section ref={ref} className="hero" aria-labelledby="hero-title"><div className="hero-stage"><div className="hero-layout shell">
     <motion.div className="hero-copy glass" style={reduced?{}:{'--mobile-copy-y':y} as React.CSSProperties}>
-      <h1 id="hero-title">Ремонт<br/><em>медицинского</em><br/>инвентаря</h1><p className="hero-description">Обслуживание начинается с точного описания прибора и неисправности. Узнайте, какие сведения помогут обсудить ремонт.</p><a className="button" href="#equipment">Смотреть инвентарь <ArrowDown size={18}/></a>
+      <h1 id="hero-title">Ремонт<br/><em>медицинского</em><br/>оборудования</h1><p className="hero-description">Обслуживание начинается с точного описания прибора и неисправности. Узнайте, какие сведения помогут обсудить ремонт.</p><a className="button" href="#equipment">Смотреть оборудование <ArrowDown size={18}/></a>
     </motion.div>
     <motion.div className="hero-visual" style={reduced?{}:{'--mobile-device-y':deviceY} as React.CSSProperties}><picture><source media="(max-width: 690px)" srcSet={media+'endoscope.png'}/><img src={media+'ct.png'} alt="Медицинское оборудование для диагностики" fetchPriority="high"/></picture></motion.div>
   </div></div></section>;
@@ -193,7 +193,7 @@ function App() {
           <Brand />
           <nav aria-label="Навигация по сайту">
             <a href="#about">О компании</a>
-            <a href="#equipment">Инвентарь</a>
+            <a href="#equipment">Оборудование</a>
             <a href="#preparation">Подготовка</a>
           </nav>
         </div>
