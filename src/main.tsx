@@ -119,7 +119,7 @@ function EquipmentGallery({ current, setCurrent }: { current: number; setCurrent
         </button>
       ))}
     </div>
-    <div className="gallery-controls glass"><button aria-label="Предыдущий прибор" onClick={()=>select(position.current - 1)}><ArrowLeft size={20}/></button><span aria-live="polite">{current+1} / 4 <small>Листайте приборы</small></span><button aria-label="Следующий прибор" onClick={()=>select(position.current + 1)}><ArrowRight size={20}/></button></div>
+    <div className="gallery-controls glass"><button aria-label="Предыдущий прибор" onClick={()=>select(position.current - 1)}><ArrowLeft size={20}/></button><span aria-live="polite">{current+1} / 4</span><button aria-label="Следующий прибор" onClick={()=>select(position.current + 1)}><ArrowRight size={20}/></button></div>
   </section>;
 }
 
@@ -143,7 +143,7 @@ function About() {
   const ref=useRef<HTMLElement>(null);
   const {scrollYProgress}=useScroll({target:ref,offset:['start start','end end']});
   return <section ref={ref} className="about section" id="about" aria-labelledby="about-title"><div className="about-sticky shell">
-    <div className="about-copy"><span className="eyebrow">О компании</span><h2 id="about-title">Медицинское оборудование — профиль РМИ</h2><p className="scroll-hint"><ArrowDown size={16}/> Листайте, чтобы узнать больше</p></div>
+    <div className="about-copy"><h2 id="about-title">Медицинское оборудование — профиль РМИ</h2></div>
     <div className="folder"><div className="folder-back"/>{documents.map((_,index)=><Document key={index} index={index} progress={scrollYProgress}/>)}<div className="folder-front"><span>РМИ<span className="folder-caption">Медицинское оборудование</span></span><span>02 документа</span></div></div>
   </div></section>;
 }

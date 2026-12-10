@@ -73,5 +73,5 @@ footer dt { color: #09234b; }
 
 footer { background: var(--blue); }
 
-.brand-logo { width: 147px; height: 44px; object-fit: cover; object-position: center 37%; mix-blend-mode: multiply; }
+.brand-logo { width: 147px; height: 44px; object-fit: cover; object-position: center 37%; }
 @media (max-width: 690px) { .brand-logo { width: 104px; height: 32px; } }
