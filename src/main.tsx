@@ -54,7 +54,7 @@ const checklist = [
 function Brand() {
   return (
     <a className="brand" href="#top" aria-label="РМИ — к началу страницы">
-      <img className="brand-logo" src={media + 'rmi-logo.png'} alt="РМИ — ремонт и обслуживание медтехники" width="180" height="54" />
+      <img className="brand-logo" src={media + 'rmi-logo-transparent.png'} alt="РМИ — ремонт и обслуживание медтехники" width="147" height="44" />
     </a>
   );
 }
