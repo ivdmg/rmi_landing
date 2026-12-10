@@ -43,7 +43,7 @@ export function Dna() {
         }).sort((a,b)=>a.z-b.z);
         for(const p of projected){
           const depth=(p.z+2)/4;
-          ctx.fillStyle=`rgba(${Math.round(6+depth*5)},${Math.round(105+depth*63)},${Math.round(70+depth*35)},${p.alpha*(.25+depth*.65)})`;
+          ctx.fillStyle=`rgba(${Math.round(6+depth*5)},${Math.round(75+depth*80)},${Math.round(145+depth*85)},${p.alpha*(.25+depth*.65)})`;
           ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
         }
       }
